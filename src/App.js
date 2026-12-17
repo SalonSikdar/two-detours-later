@@ -463,10 +463,13 @@ function WeddingPage() {
           </div>
         </div>
 
-        <div className="hero-image" aria-label="Wedding hero image space">
+        <div className="hero-image" aria-label="Wedding hero image">
           <div className="photo-placeholder">
-            <span>Hero Image</span>
-            <small>Add your favorite couple photo here</small>
+            <img
+              className="hero-photo"
+              src={`${process.env.PUBLIC_URL}/images/hero.png`}
+              alt="Saloni and Shyamal smiling together"
+            />
           </div>
         </div>
       </section>
