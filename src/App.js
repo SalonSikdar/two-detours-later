@@ -18,6 +18,7 @@ const homePath = process.env.PUBLIC_URL || '/';
 const aboutPath = `${homePath === '/' ? '' : homePath}/about`;
 const archivesPath = `${homePath === '/' ? '' : homePath}/archives`;
 const itineraryPath = `${homePath === '/' ? '' : homePath}/itinerary`;
+const rsvpEmailUrl = 'mailto:hello@twodetourslater.com?subject=RSVP';
 
 function getTimeLeft() {
   const difference = weddingDate.getTime() - Date.now();
@@ -327,7 +328,7 @@ function BlogDetailPage({ slug }) {
           <p className="eyebrow">RSVP</p>
           <h2>{blog.title}</h2>
         </div>
-        <a className="primary-action" href="#rsvp-form">
+        <a className="primary-action rsvp-action" href={rsvpEmailUrl}>
           RSVP Now
         </a>
       </div>
@@ -345,7 +346,7 @@ function BlogDetailPage({ slug }) {
         <div className="blog-body" dangerouslySetInnerHTML={{ __html: blog.body }} />
 
         <div className="detail-actions" id="rsvp-form">
-          <a className="primary-action" href="mailto:hello@twodetourslater.com?subject=RSVP">
+          <a className="primary-action rsvp-action" href={rsvpEmailUrl}>
             RSVP Now
           </a>
         </div>
@@ -357,6 +358,54 @@ function BlogDetailPage({ slug }) {
 }
 
 function ItineraryPage() {
+  const scheduleDays = [
+    {
+      id: 'friday',
+      day: 'Friday',
+      date: '8th January 2027',
+      time: '07:00',
+      theme: 'Arrival & welcome',
+      events: [
+        { time: '07:00', title: 'Wedding day begins' },
+        { time: '09:00', title: 'Pick up', detail: 'Kolkata, New Town, Barrackpore' },
+        { time: '12:00', title: 'Arrive at the destination', detail: 'Transfer to venue' },
+        { time: '12:30', title: 'Arrive at venue', detail: 'Check-in' },
+        { time: '06:00', title: 'Lunch, followed by rest' },
+        { time: '09:15', title: 'The Masquerade Soirée' },
+      ],
+    },
+    {
+      id: 'saturday',
+      day: 'Saturday',
+      date: '9th January 2027',
+      time: '08:30',
+      theme: 'Celebrate & explore',
+      events: [
+        { time: '08:30', title: 'Wedding day begins' },
+        { time: '11:30', title: 'Breakfast' },
+        { time: '11:30', title: 'A Pit Stop in Colour' },
+        { time: '12:15', title: 'Ready, Set, Regroup' },
+        { time: '05:00', title: 'The Scenic route to Sundown' },
+        { time: '06:45', title: 'Time to rest', detail: 'Head back to your rooms for a little rest' },
+        { time: '09:15', title: 'The Art & Absurdity of Being Together' },
+      ],
+    },
+    {
+      id: 'sunday',
+      day: 'Sunday',
+      date: '10th January 2027',
+      time: '08:30',
+      theme: 'Farewell',
+      events: [
+        { time: '08:30', title: 'Wedding day begins' },
+        { time: '10:30', title: 'Breakfast' },
+        { time: '10:30', title: 'Portraits & Farewell' },
+        { time: '04:30', title: 'Checkout' },
+        { time: '', title: 'Drop off', detail: 'Kolkata, New Town, Barrackpore' },
+      ],
+    },
+  ];
+
   return (
     <main className="wedding-page">
       <SiteNav />
@@ -366,47 +415,40 @@ function ItineraryPage() {
           <p className="eyebrow">Itinerary</p>
           <h2>A more detailed look at the wedding day</h2>
         </div>
-        <a className="primary-action" href="#rsvp-form">
+        <a className="primary-action rsvp-action" href={rsvpEmailUrl}>
           RSVP Now
         </a>
       </div>
 
       <section className="content-section detail-page" id="details">
-        <div className="section-heading">
-          <p className="eyebrow">The Day</p>
-          <h2>Ceremony itinerary</h2>
-          <p>Everything guests need to know for the morning, from arrival to celebration.</p>
-        </div>
-
-        <div className="itinerary-grid">
-          <div>
-            <span>Date & Time</span>
-            <strong>8 January 2027, 7:00 AM</strong>
-          </div>
-          <div>
-            <span>Venue</span>
-            <strong>Add venue name and address</strong>
-          </div>
-          <div>
-            <span>Dress Code</span>
-            <strong>Morning festive</strong>
-          </div>
-          <div>
-            <span>Ceremony</span>
-            <strong>7:00 AM – 8:00 AM</strong>
-          </div>
-          <div>
-            <span>Reception</span>
-            <strong>8:30 AM – 10:00 AM</strong>
-          </div>
-          <div>
-            <span>Travel note</span>
-            <strong>Arrive early for parking and seating.</strong>
-          </div>
+        <div className="schedule-list">
+          {scheduleDays.map((day) => (
+            <div key={day.id} className="schedule-panel">
+              <div className="schedule-header">
+                <span>
+                  <span className="schedule-day">{day.day}</span>
+                  <span className="schedule-date">{day.date}</span>
+                </span>
+                <span className="schedule-summary">{day.time}</span>
+              </div>
+              <div className="schedule-body">
+                <h4>{day.theme}</h4>
+                <div className="schedule-events">
+                  {day.events.map((event, index) => (
+                    <div key={index} className="event-item">
+                      <strong>{event.time || '—'}</strong>
+                      <span className="event-title">{event.title}</span>
+                      {event.detail && <span className="event-detail">{event.detail}</span>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="detail-actions">
-          <a className="primary-action" href="mailto:hello@twodetourslater.com?subject=RSVP">
+          <a className="primary-action rsvp-action" href={rsvpEmailUrl}>
             RSVP Now
           </a>
         </div>
@@ -570,16 +612,71 @@ function WeddingPage() {
         </div>
         <div className="itinerary-grid">
           <div>
-            <span>Date & Time</span>
-            <strong>8 January 2027, 7:00 AM</strong>
+            <span>Friday</span>
+            <strong>8th January 2027 · 07:00</strong>
           </div>
           <div>
-            <span>Venue</span>
-            <strong>Add venue name and address</strong>
+            <span>Saturday</span>
+            <strong>9th January 2027 · 08:30</strong>
           </div>
           <div>
-            <span>Dress Code</span>
-            <strong>Morning festive</strong>
+            <span>Sunday</span>
+            <strong>10th January 2027 · 08:30</strong>
+          </div>
+          <div>
+            <span>Pick up</span>
+            <strong>09:00 · Kolkata, New Town, Barrackpore</strong>
+          </div>
+          <div>
+            <span>Arrive at the Destination</span>
+            <strong>12:00 · Transfer to Venue</strong>
+          </div>
+          <div>
+            <span>Arrive at Venue</span>
+            <strong>12:30 · Check-in</strong>
+          </div>
+          <div>
+            <span>Lunch</span>
+            <strong>06:00 · Lunch, followed by Rest</strong>
+          </div>
+          <div>
+            <span>The Masquerade Soirée</span>
+            <strong>09:15</strong>
+          </div>
+          <div>
+            <span>A Pit Stop in Colour</span>
+          </div>
+          <div>
+            <span>Ready, Set, Regroup</span>
+            <strong>12:15</strong>
+          </div>
+          <div>
+            <span>The Scenic route to Sundown</span>
+            <strong>05:00</strong>
+          </div>
+          <div>
+            <span>Rest</span>
+            <strong>06:45 · Head back to your rooms for a little rest</strong>
+          </div>
+          <div>
+            <span>The Art &amp; Absurdity of Being Together</span>
+            <strong>09:15</strong>
+          </div>
+          <div>
+            <span>Breakfast</span>
+            <strong>10:30</strong>
+          </div>
+          <div>
+            <span>Farewell</span>
+            <strong>Portraits &amp; Farewell · 04:30</strong>
+          </div>
+          <div>
+            <span>Checkout</span>
+            <strong>04:30</strong>
+          </div>
+          <div>
+            <span>Drop off</span>
+            <strong>Kolkata, New Town, Barrackpore</strong>
           </div>
         </div>
       </section>
