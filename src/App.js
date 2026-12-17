@@ -597,7 +597,7 @@ function App() {
     const archives = normalize(archivesPath);
     const itinerary = normalize(itineraryPath);
 
-    if (p === about) return { page: 'about' };
+    if (p === about || p === `${home === '/' ? '' : home}/lore`) return { page: 'about' };
     if (p === home) return { page: 'home' };
     if (p === archives) return { page: 'archives' };
     if (p.startsWith(`${archives}/`)) {
@@ -608,6 +608,10 @@ function App() {
   }
 
   const route = getRoute(pathname);
+  if (route.page === 'notfound') {
+    return <NotFoundPage />;
+  }
+
   if (route.page === 'about') {
     return <Lore />;
   }

@@ -9,6 +9,14 @@
       name="description"
       content="Wedding website for Saloni and Shyamal"
     />
+    <script>
+      (function () {
+        var redirect = new URLSearchParams(window.location.search).get('redirect');
+        if (redirect && redirect.charAt(0) === '/' && redirect.charAt(1) !== '/') {
+          window.history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/2detourslater.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a
