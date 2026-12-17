@@ -715,6 +715,51 @@ h3 {
   flex: 1;
 }
 
+.site-footer {
+  align-items: center;
+  background: #292F17;
+  color: #CCA681;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 5vw, 5.5rem);
+}
+
+.footer-brand {
+  color: #CCA681;
+  display: inline-block;
+  font-family: var(--title-font);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.site-footer p {
+  color: rgba(204, 166, 129, 0.78);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.instagram-link {
+  align-items: center;
+  border: 1px solid rgba(204, 166, 129, 0.45);
+  border-radius: 999px;
+  color: #CCA681;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-weight: 800;
+  gap: 0.6rem;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.1rem;
+}
+
+.instagram-link svg {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
 @media (max-width: 860px) {
   .site-nav {
     align-items: flex-start;

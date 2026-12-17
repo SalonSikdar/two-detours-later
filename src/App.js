@@ -612,71 +612,31 @@ function WeddingPage() {
         </div>
         <div className="itinerary-grid">
           <div>
-            <span>Friday</span>
-            <strong>8th January 2027 · 07:00</strong>
+            <span>8th January 2027, 6:00 PM</span>
+            <strong>The Masquerade Soirée</strong>
+          </div>
+          <div></div>
+          <div></div>
+          <div>
+            <span>9th January 2027, 8:00 AM</span>
+            <strong>A Pit Stop in Colour</strong>
           </div>
           <div>
-            <span>Saturday</span>
-            <strong>9th January 2027 · 08:30</strong>
+            <span>12:00 PM</span>
+            <strong>The Scenic route to Sundown</strong>
           </div>
           <div>
-            <span>Sunday</span>
-            <strong>10th January 2027 · 08:30</strong>
+            <span>6:30 PM</span>
+            <strong>The Art &amp; Absurdity of Being Together</strong>
           </div>
           <div>
-            <span>Pick up</span>
-            <strong>09:00 · Kolkata, New Town, Barrackpore</strong>
+            <span>10th January 2027, 9:00 AM</span>
+            <strong>Portraits &amp; Farewell</strong>
           </div>
           <div>
-            <span>Arrive at the Destination</span>
-            <strong>12:00 · Transfer to Venue</strong>
-          </div>
-          <div>
-            <span>Arrive at Venue</span>
-            <strong>12:30 · Check-in</strong>
-          </div>
-          <div>
-            <span>Lunch</span>
-            <strong>06:00 · Lunch, followed by Rest</strong>
-          </div>
-          <div>
-            <span>The Masquerade Soirée</span>
-            <strong>09:15</strong>
-          </div>
-          <div>
-            <span>A Pit Stop in Colour</span>
-          </div>
-          <div>
-            <span>Ready, Set, Regroup</span>
-            <strong>12:15</strong>
-          </div>
-          <div>
-            <span>The Scenic route to Sundown</span>
-            <strong>05:00</strong>
-          </div>
-          <div>
-            <span>Rest</span>
-            <strong>06:45 · Head back to your rooms for a little rest</strong>
-          </div>
-          <div>
-            <span>The Art &amp; Absurdity of Being Together</span>
-            <strong>09:15</strong>
-          </div>
-          <div>
-            <span>Breakfast</span>
-            <strong>10:30</strong>
-          </div>
-          <div>
-            <span>Farewell</span>
-            <strong>Portraits &amp; Farewell · 04:30</strong>
-          </div>
-          <div>
-            <span>Checkout</span>
-            <strong>04:30</strong>
-          </div>
-          <div>
-            <span>Drop off</span>
-            <strong>Kolkata, New Town, Barrackpore</strong>
+            <a className="primary-action" href={itineraryPath}>
+              View Detailed Itinerary
+            </a>
           </div>
         </div>
       </section>
